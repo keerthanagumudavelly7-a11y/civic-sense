@@ -6,7 +6,7 @@
 // Set to false to read real complaints from the Flask backend.
 // If the backend is offline, the demo ticket still works.
 const DEMO_MODE = false;
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://civicsense-r3gi.onrender.com/";
 
 const demoComplaints = {
     "CIVIX-2026-001": {
