@@ -1,0 +1,8 @@
+.venv/
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+.env
+backend/civix.db
+backend/uploads/

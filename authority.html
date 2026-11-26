@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVIX | Authority Dashboard</title>
+    <link rel="stylesheet" href="authority.css">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="logo">
+        <span>C</span>IVIX
+    </div>
+
+    <nav>
+        <a href="civicsense.html">Home</a>
+        <a href="report.html">Report an Issue</a>
+        <a href="authority.html">Authority Dashboard</a>
+    </nav>
+    </header>
+
+    <main class="container">
+        <h2>Complaint Management</h2>
+        <p>Review and manage reported civic issues.</p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="totalCount">0</h3>
+                <p>Total Complaints</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="pendingCount">0</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="progressCount">0</h3>
+                <p>In Progress</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="resolvedCount">0</h3>
+                <p>Resolved</p>
+            </div>
+        </section>
+
+        <h2>Reported Issues</h2>
+
+        <div id="complaintsList">
+            Loading complaints...
+        </div>
+    </main>
+
+    <script src="authority.js"></script>
+</body>
+</html>

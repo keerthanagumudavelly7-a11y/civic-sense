@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Your Complaint | CIVIX</title>
+
+    <link rel="stylesheet" href="track.css">
+
+    <!-- Leaflet map styling -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="civicsense.html" class="brand">
+             C<span>IVIX</span></div>
+        </a>
+
+        <div class="nav-links">
+            <a href="civicsense.html">Home</a>
+            <a href="report.html">Report an Issue</a>
+            <a href="track.html" class="active">Track Status</a>
+            <a href="civicsense.html#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                CIVIC TRANSPARENCY, ONE UPDATE AT A TIME
+            </p>
+
+            <h1>Track Your Complaint</h1>
+
+            <p>
+                Follow your complaint, locate the issue
+                and stay updated on its progress.
+            </p>
+
+        </div>
+
+
+        <!-- TICKET SEARCH -->
+        <form id="trackForm" class="search-bar">
+
+            <input
+                type="text"
+                id="ticketInput"
+                placeholder="Enter your CIVIX Ticket ID"
+                required
+            >
+
+            <button type="submit">
+                Track Complaint →
+            </button>
+
+        </form>
+
+        <p class="search-hint">
+            Your Ticket ID is provided after submitting a complaint.
+        </p>
+
+    </section>
+
+
+    <!-- EMPTY STATE -->
+    <section id="emptyState" class="empty-state">
+
+        <div class="empty-icon">📍</div>
+
+        <h2>Your City, Your Voice.</h2>
+
+        <p>
+            Enter your complaint Ticket ID to discover
+            its current status and location.
+        </p>
+
+        <p class="demo-note">
+            Try the demo ID: <strong>CIVIX-2026-001</strong>
+        </p>
+
+    </section>
+
+
+    <!-- ERROR MESSAGE -->
+    <p id="errorMessage" class="error-message hidden"></p>
+
+
+    <!-- RESULTS SECTION -->
+    <section id="resultSection" class="results hidden">
+
+
+        <!-- MAP SECTION -->
+        <div class="map-card">
+
+            <div class="card-heading">
+
+                <h2>📍 Complaint Location</h2>
+
+                <a
+                    id="openMapLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Open Map ↗
+                </a>
+
+            </div>
+
+            <div id="complaintMap"></div>
+
+            <div class="map-caption">
+                <span class="map-dot"></span>
+                <span id="mapCaption">
+                    Reported complaint location
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- COMPLAINT DETAILS -->
+        <div class="details-card">
+
+            <!-- TICKET INFORMATION -->
+            <div class="ticket-top">
+
+                <div class="ticket-icon">🎫</div>
+
+                <div class="ticket-number">
+
+                    <span>Ticket ID</span>
+
+                    <strong id="ticketNumber">
+                        CIVIX-2026-001
+                    </strong>
+
+                </div>
+
+                <span id="statusBadge" class="status-badge">
+                    IN PROGRESS
+                </span>
+
+            </div>
+
+
+            <h2 id="complaintTitle">
+                Complaint Title
+            </h2>
+
+
+            <!-- COMPLAINT METADATA -->
+            <div class="metadata">
+
+                <div>
+                    <span class="meta-label">Category</span>
+                    <strong id="categoryValue">—</strong>
+                </div>
+
+                <div>
+                    <span class="meta-label">Department</span>
+                    <strong id="departmentValue">—</strong>
+                </div>
+
+                <div>
+                    <span class="meta-label">Priority</span>
+                    <strong id="priorityValue">—</strong>
+                </div>
+
+                <div>
+                    <span class="meta-label">Reported On</span>
+                    <strong id="reportedValue">—</strong>
+                </div>
+
+            </div>
+
+
+            <!-- STATUS TIMELINE -->
+            <h3 class="progress-heading">
+                📊 Complaint Progress
+            </h3>
+
+
+            <div class="timeline">
+
+                <div class="timeline-track">
+                    <div
+                        id="timelineFill"
+                        class="timeline-fill"
+                    ></div>
+                </div>
+
+
+                <div class="timeline-step" data-step="0">
+
+                    <span class="step-circle">✓</span>
+
+                    <strong>Submitted</strong>
+
+                    <small>Received</small>
+
+                </div>
+
+
+                <div class="timeline-step" data-step="1">
+
+                    <span class="step-circle">○</span>
+
+                    <strong>Assigned</strong>
+
+                    <small>Department</small>
+
+                </div>
+
+
+                <div class="timeline-step" data-step="2">
+
+                    <span class="step-circle">○</span>
+
+                    <strong>In Progress</strong>
+
+                    <small>Work ongoing</small>
+
+                </div>
+
+
+                <div class="timeline-step" data-step="3">
+
+                    <span class="step-circle">○</span>
+
+                    <strong>Resolved</strong>
+
+                    <small>Completed</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- LATEST UPDATE -->
+            <div class="latest-update">
+
+                <div class="update-icon">🔔</div>
+
+                <div class="update-copy">
+
+                    <strong>Latest Update</strong>
+
+                    <p id="latestUpdate">
+                        Waiting for an update.
+                    </p>
+
+                </div>
+
+                <time id="updatedAt"></time>
+
+            </div>
+
+
+            <!-- RESOLUTION PROOF -->
+            <div
+                id="resolutionProof"
+                class="resolution-proof hidden"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            Your voice matters. Track your complaint anytime.
+        </p>
+
+        <strong>
+            CIVIX — A Smarter, Cleaner, More Responsive City 💜
+        </strong>
+
+    </footer>
+
+
+    <!-- MAP LIBRARY -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- OUR JAVASCRIPT -->
+    <script src="track.js"></script>
+
+</body>
+</html>

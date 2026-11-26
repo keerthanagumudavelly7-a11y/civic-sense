@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | CIVIX</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f8ff;
+            color: #17384d;
+        }
+
+        /* NAVBAR */
+        nav {
+            min-height: 85px;
+            padding: 15px 8%;
+            margin-top: 8px;
+            margin-left: 4px;
+            margin-right: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgb(45, 1, 65);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: 15px;
+        }
+
+        .logo {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 50px;
+            font-weight: 800;
+            color: #f37704;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f0bc4c;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #da920d;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a.active {
+            background: #da920d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            max-width: 1450px;
+            margin: 45px auto;
+            padding: 0 35px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.5fr 0.65fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        /* LEFT SECTION */
+        .intro h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color:rgb(45, 1, 65);
+        }
+
+        .intro h1 span {
+            color: rgb(86, 4, 124);
+        }
+
+        .intro p {
+            color:#64748b;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .city-art {
+            margin-top: 45px;
+            font-size: 65px;
+        }
+
+        .privacy {
+            margin-top: 35px;
+            font-size: 13px;
+            color: #52647d;
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background:rgb(221, 213, 234);
+            border-radius: 20px;
+            padding: 27px;
+            box-shadow: 0 8px 35px rgba(40, 75, 130, 0.09);
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        /* IMAGE UPLOAD */
+        .upload-area {
+            display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 190px;
+    padding: 25px;
+    border: 2px dashed #a9c3ff;
+    background: #f6f9ff;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    gap: 10px;
+        }
+    
+        
+
+        .upload-area:hover {
+            background: #edf3ff;
+            border-color: rgb(45, 1, 65);
+
+        }
+
+        .upload-icon {
+            font-size: 36px;
+            color: rgb(45, 1, 65);
+        }
+
+        .upload-area p {
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .upload-area small {
+            color: #ac92dc;
+        }
+
+        #preview {
+            max-width: 100%;
+            max-height: 180px;
+            margin-top: 12px;
+            border-radius: 10px;
+            display: none;
+            object-fit: contain;
+        }
+
+        /* INPUTS */
+        textarea, input {
+            width: 100%;
+            border: 1px solid #d6e0ef;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #2869e8;
+        }
+
+        .char-count {
+            text-align: right;
+            color: rgb(45, 1, 65);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* BUTTONS */
+        .small-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .small-buttons button {
+            flex: 1;
+            background: white;
+            border: 1px solid #d6e0ef;
+            color: #2766df;
+            padding: 12px 8px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .small-buttons button:hover {
+            background: rgb(45, 1, 65);
+            color: #cdc416;
+        }
+
+        .details {
+            display: flex;
+            gap: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #f0bc4c;
+            color: white;
+            font-size: 16px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: rgb(45, 1, 65);
+            color: #cdc416;
+        }
+
+        /* RIGHT PANEL */
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(40, 75, 130, 0.06);
+            border-left: 4px solid rgb(45, 1, 65);
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            
+        }
+
+        .ai-card {
+            background: #eaf1ff;
+            border-left: 4px solid rgb(45, 1, 65);
+        }
+
+        .ai-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #465d80;
+        }
+
+        .location-text {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 10px;
+            word-break: break-word;
+        }
+
+        .status {
+            color: #16885a;
+            font-size: 12px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6e0ef;
+            border-radius: 9px;
+            background: white;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1000px) {
+            .container {
+                grid-template-columns: 1fr 1.5fr;
+            }
+
+            .side-panel {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                padding: 0 15px;
+            }
+
+            nav a:not(.active) {
+                display: none;
+            }
+
+            .container {
+                display: flex;
+                flex-direction: column;
+                padding: 0 15px;
+                margin: 25px auto;
+            }
+
+            .intro h1 {
+                font-size: 38px;
+            }
+
+            .city-art {
+                display: none;
+            }
+
+            .side-panel {
+                display: flex;
+                width: 100%;
+            }
+
+            .form-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo"> C<span>IVIX</span></div>
+
+        <div>
+            <a href="civicsense.html">Home</a>
+            <a href="report.html" class="active">Report an Issue</a>
+            <a href="civicsense.html#track">Track Status</a>
+            <a href="civicsense.html#about">About</a>
+            
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- LEFT INTRODUCTION -->
+        <section class="intro">
+            <p>SMART CITY. BETTER TOMORROW.</p>
+
+            <h1>
+                Report an <span>Issue</span>
+            </h1>
+
+            <p>
+                Help us make your city cleaner, safer
+                and smarter. Your report can make
+                a difference.
+            </p>
+
+            <div class="city-art">🏙️</div>
+
+            <div class="privacy">
+                🛡️ Your privacy matters to us.
+            </div>
+        </section>
+
+        <!-- COMPLAINT FORM -->
+        <section class="form-card">
+
+            <form id="complaintForm">
+
+                <!-- IMAGE -->
+                <div class="section">
+                    <h3>01. Upload Photo</h3>
+
+                    <label class="upload-area" for="image">
+                        <div class="upload-icon">▧</div>
+                        <p>Click to upload or drag and drop</p>
+                        <small>PNG, JPG (Maximum 5 MB)</small>
+                        <img id="preview" alt="Image preview">
+                    </label>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/png,image/jpeg"
+                        hidden
+                    >
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="section">
+                    <h3>02. Describe the Issue</h3>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        maxlength="300"
+                        placeholder="Write a short description of the problem..."
+                    ></textarea>
+
+                    <div class="char-count">
+                        <span id="count">0</span>/300
+                    </div>
+
+                    <div class="small-buttons">
+                        <button type="button" id="voiceBtn">
+                            🎙 Voice Input
+                        </button>
+
+                        <button type="button" id="locationBtn">
+                            📍 Use My Location
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DETAILS -->
+                <div class="section">
+                    <h3>03. Your Details (Optional)</h3>
+
+                    <div class="details">
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Your Name"
+                        >
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Mobile Number"
+                        >
+                    </div>
+                </div>
+
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+
+                <button type="submit" class="submit-btn">
+                    ➤ Submit Complaint →
+                </button>
+
+                <div id="message" role="status"></div>
+
+            </form>
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <aside class="side-panel">
+
+            <div class="info-card ai-card">
+                <h3>✦ CivicAI Intelligence</h3>
+
+                <p>
+                    Our AI automatically identifies
+                    the issue type, estimates severity
+                    and routes your report to the
+                    correct department.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>📍 Your Location</h3>
+
+                <p class="location-text" id="locationText">
+                    Location not detected yet.
+                </p>
+
+                <p class="status" id="locationStatus">
+                    Waiting for location...
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>🌐 Preferred Language</h3>
+
+                <select id="language">
+                    <option value="en-IN">English</option>
+                    <option value="te-IN">తెలుగు</option>
+                    <option value="hi-IN">हिंदी</option>
+                </select>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <script>
+        const imageInput = document.getElementById("image");
+        const preview = document.getElementById("preview");
+        const description = document.getElementById("description");
+        const count = document.getElementById("count");
+
+        let selectedImage = null;
+
+        // IMAGE PREVIEW
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (!["image/jpeg", "image/png"].includes(file.type)) {
+                alert("Please upload a JPG or PNG image.");
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Image must be smaller than 5 MB.");
+                this.value = "";
+                return;
+            }
+
+            selectedImage = file;
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        });
+
+        // CHARACTER COUNT
+        description.addEventListener("input", function () {
+            count.textContent = this.value.length;
+        });
+
+        // GPS LOCATION
+        document.getElementById("locationBtn").onclick = function () {
+
+            const status = document.getElementById("locationStatus");
+
+            if (!navigator.geolocation) {
+                status.textContent = "GPS is not supported.";
+                return;
+            }
+
+            status.textContent = "Detecting location...";
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    document.getElementById("latitude").value = lat;
+                    document.getElementById("longitude").value = lon;
+
+                    document.getElementById("locationText").textContent =
+                        "Latitude: " + lat.toFixed(5) +
+                        " | Longitude: " + lon.toFixed(5);
+
+                    status.textContent = "✓ Location captured";
+
+                },
+                function () {
+                    status.textContent =
+                        "Unable to detect location. Please allow GPS access.";
+                }
+            );
+        };
+
+        // VOICE INPUT
+        document.getElementById("voiceBtn").onclick = function () {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                alert("Voice input is not supported in this browser.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+
+            recognition.lang =
+                document.getElementById("language").value;
+
+            recognition.onresult = function (event) {
+                const spokenText = event.results[0][0].transcript;
+
+                description.value +=
+                    (description.value ? " " : "") + spokenText;
+
+                count.textContent = description.value.length;
+            };
+
+            recognition.onerror = function () {
+                alert("Voice input could not be completed.");
+            };
+
+            recognition.start();
+        };
+
+        // SUBMIT COMPLAINT
+        document.getElementById("complaintForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const message = document.getElementById("message");
+                const submitBtn = document.querySelector(".submit-btn");
+
+                if (!selectedImage) {
+                    message.textContent = "Please upload an issue photo.";
+                    return;
+                }
+
+                if (!description.value.trim()) {
+                    message.textContent = "Please describe the issue.";
+                    return;
+                }
+
+                const formData = new FormData();
+
+                formData.append("image", selectedImage);
+                formData.append("description", description.value);
+                formData.append(
+                    "latitude",
+                    document.getElementById("latitude").value
+                );
+                formData.append(
+                    "longitude",
+                    document.getElementById("longitude").value
+                );
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Submitting...";
+                message.textContent = "";
+
+                try {
+                    const response = await fetch(
+                        "http://127.0.0.1:5000/complaints",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.detail || "Submission failed."
+                        );
+                    }
+
+                    message.innerHTML =
+                        "<strong>✓ Complaint submitted successfully!</strong><br>" +
+                        "Ticket ID: " + result.complaint_id +
+                        "<br>Category: " + result.category +
+                        "<br>Department: " + result.department +
+                        "<br>Priority: " + result.priority +
+                        "<br><br><a href='track.html?ticket=" + result.complaint_id + "'>Track this complaint →</a>" +
+                        "<br><span id='redirectNote'></span>";
+
+                        let seconds = 8;
+                        const note = document.getElementById("redirectNote");
+                        note.textContent = "Returning to home page in " + seconds + "s...";
+
+                        const timer = setInterval(() => {
+                        seconds--;
+                        note.textContent = "Returning to home page in " + seconds + "s...";
+
+                        if (seconds <= 0) {
+                            clearInterval(timer);
+                            window.location.href = "civicsense.html";
+                        }
+                        }, 1000);
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Could not submit your report: " + error.message;
+
+                } finally {
+
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "➤ Submit Complaint →";
+
+                }
+            });
+    </script>
+
+</body>
+</html>
