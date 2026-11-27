@@ -44,6 +44,18 @@ def init_db():
             )
         """)
 
+        # Add resolution_image to older databases, too
+        columns = [
+            row[1] for row in conn.execute(
+                "PRAGMA table_info(complaints)"
+            ).fetchall()
+        ]
+
+        if "resolution_image" not in columns:
+            conn.execute(
+                "ALTER TABLE complaints ADD COLUMN resolution_image TEXT"
+            )
+
 
 # BASIC ISSUE CLASSIFICATION
 def classify_issue(description):
