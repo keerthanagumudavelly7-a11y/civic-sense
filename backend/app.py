@@ -7,6 +7,10 @@ from werkzeug.utils import secure_filename
 from pathlib import Path
 import sqlite3
 import uuid
+import base64
+import json
+
+from openai import OpenAI
 
 app = Flask(__name__)
 CORS(app)
@@ -179,6 +183,82 @@ def submit_complaint():
         "priority": priority,
         "status": "Pending"
     }), 201
+
+
+
+
+# AI COMPLAINT ANALYSIS (NEW)
+@app.route("/analyze-complaint", methods=["POST"])
+def analyze_complaint():
+    description = request.form.get("description", "").strip()
+    image = request.files.get("image")
+
+    if not description:
+        return jsonify({"error": "Please enter a complaint description."}), 400
+    if not image or not image.filename:
+        return jsonify({"error": "Please upload a complaint image."}), 400
+
+    extension = image.filename.rsplit(".", 1)[-1].lower() if "." in image.filename else ""
+    if extension not in ALLOWED_EXTENSIONS:
+        return jsonify({"error": "Only JPG and PNG images are allowed."}), 400
+
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        return jsonify({"error": "AI is not configured. Add OPENAI_API_KEY to the backend environment."}), 503
+
+    try:
+        image_bytes = image.read()
+        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+        mime_type = "image/jpeg" if extension in {"jpg", "jpeg"} else "image/png"
+
+        client = OpenAI(api_key=api_key)
+        response = client.responses.create(
+            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            input=[{
+                "role": "user",
+                "content": [
+                    {"type": "input_text", "text": (
+                        "Analyze this civic complaint text and photo. Treat the photo as evidence, "
+                        "but do not assume details that are not visible or stated. Return ONLY valid JSON "
+                        "with keys: category, priority, department, summary. Category must be one of "
+                        "Pothole, Garbage, Water Leakage, Drainage, Streetlight, Road Blockage, Other. "
+                        "Priority must be Critical, High, Medium, or Low. Departments should be one of "
+                        "Road Maintenance Department, Sanitation Department, Water Supply Department, "
+                        "Drainage Department, Electrical Department, Traffic Department, or General Civic Department. "
+                        "Critical is reserved for an immediate serious safety threat; High for urgent hazards; "
+                        "Medium for routine issues; Low for minor issues. Summary should be one concise sentence. "
+                        "Complaint description: " + description
+                    )},
+                    {"type": "input_image", "image_url": f"data:{mime_type};base64,{encoded_image}"}
+                ]
+            }],
+        )
+
+        result_text = response.output_text.strip()
+        result_text = result_text.removeprefix("```json").removesuffix("```").strip()
+        result = json.loads(result_text)
+
+        allowed_categories = {"Pothole", "Garbage", "Water Leakage", "Drainage", "Streetlight", "Road Blockage", "Other"}
+        allowed_priorities = {"Critical", "High", "Medium", "Low"}
+        allowed_departments = {
+            "Road Maintenance Department", "Sanitation Department", "Water Supply Department",
+            "Drainage Department", "Electrical Department", "Traffic Department",
+            "General Civic Department"
+        }
+        if result.get("category") not in allowed_categories:
+            result["category"] = "Other"
+        if result.get("priority") not in allowed_priorities:
+            result["priority"] = "Medium"
+        if result.get("department") not in allowed_departments:
+            result["department"] = assign_department(result["category"])
+        result["summary"] = str(result.get("summary", description))[:500]
+        return jsonify(result), 200
+
+    except json.JSONDecodeError:
+        return jsonify({"error": "AI returned an unexpected response. Please try again."}), 502
+    except Exception as exc:
+        app.logger.exception("AI complaint analysis failed")
+        return jsonify({"error": "AI analysis failed. Please try again later."}), 502
 
 
 # DISPLAY UPLOADED IMAGES

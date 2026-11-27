@@ -1,5 +1,5 @@
-const API_URL = "http://127.0.0.1:5000";
 
+const API_URL = "https://civicsense-r3gi.onrender.com";
 // Prevents user-submitted text from running as HTML
 function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
